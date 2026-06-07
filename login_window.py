@@ -27,7 +27,7 @@ class LoginWindow(QWidget):
 
         # ---------- Logo ----------
         self.logo_label = QLabel()
-        pixmap = QPixmap(r"C:\Users\ALW-INVOICE\Documents\Custom\sms\ac.jpg")
+        pixmap = QPixmap("pic.jpg")
         pixmap = pixmap.scaled(120, 120, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         self.logo_label.setPixmap(pixmap)
         self.logo_label.setAlignment(Qt.AlignCenter)
@@ -89,7 +89,7 @@ class LoginWindow(QWidget):
         username = self.username_input.text().strip()
         code = self.code_input.text().strip()
 
-        if username == "admin" and code == "2025":
+        if username == "admin" and code == "admin":
             self.login_success = True  # <-- Flag set to True
             QMessageBox.information(self, "Success", "Login successful!")
             self.close()  # Close login window

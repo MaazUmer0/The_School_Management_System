@@ -188,133 +188,6 @@ class FinanceTab(QWidget):
         self.salary_teacher_name.clear()
         self.salary_monthly_salary.setValue(0)
 
-    # ========================
-    # Generate Fee Invoice PDF
-    # ========================
-            # def generate_fee_invoice(self, student_id, amount, date, month):
-            #     conn = connect()
-            #     cursor = conn.cursor()
-            #     cursor.execute("SELECT name, class_id FROM students WHERE id=?", (student_id,))
-            #     data = cursor.fetchone()
-            #     conn.close()
-            #     name, class_id = data
-
-        # Create class folder
-                # class_folder = f"invoices/students/Class_{class_id}"
-                # if not os.path.exists(class_folder):
-                #     os.makedirs(class_folder)
-
-                # pdf = FPDF()
-                # pdf.add_page()
-                # pdf.set_font("Arial", "B", 16)
-                # pdf.cell(0, 10, "Fee Invoice", ln=True, align="C")
-                # pdf.set_font("Arial", "", 12)
-                # pdf.ln(10)
-                # pdf.cell(0, 10, f"Student ID: {student_id}", ln=True)
-                # pdf.cell(0, 10, f"Student Name: {name}", ln=True)
-                # pdf.cell(0, 10, f"Month: {month}", ln=True)
-                # pdf.cell(0, 10, f"Amount: {amount}", ln=True)
-                # pdf.cell(0, 10, f"Date: {date}", ln=True)
-
-                # filename = f"{class_folder}/fee_{student_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.pdf"
-                # pdf.output(filename)
-    
-    # def generate_fee_invoice(self, student_id, amount, date, month):
-    #     conn = connect()
-    #     cursor = conn.cursor()
-    #     cursor.execute("SELECT name, father_name, class_id FROM students WHERE id=?", (student_id,))
-    #     data = cursor.fetchone()
-    #     conn.close()
-
-    #     if not data:
-    #         return
-
-    #     name, father_name, class_id = data
-
-    #     folder = f"invoices/students/Class_{class_id}"
-    #     if not os.path.exists(folder):
-    #         os.makedirs(folder)
-
-    #     # HALF A4 SIZE
-    #     pdf = FPDF("P", "mm", (210, 148.5))
-    #     pdf.add_page()
-
-    #     def draw_copy(y_start, label):
-
-    #         pdf.set_y(y_start)
-
-    #         # ===== LOGO SPACE =====
-    #         # 👉 PUT YOUR LOGO HERE
-    #         # Example:
-    #         # pdf.image("logo.png", x=90, y=y_start+2, w=30)
-
-    #         pdf.set_font("Arial", "B", 13)
-    #         pdf.cell(0, 8, "MADARASA ROZA TUL QURAN", ln=True, align="C")
-
-    #         pdf.set_font("Arial", "BU", 11)
-    #         pdf.cell(0, 6, "FEE VOUCHER", ln=True, align="C")
-
-    #         pdf.ln(4)
-
-    #         pdf.set_font("Arial", "", 10)
-    #         pdf.cell(0, 6, label, ln=True, align="R")
-    #         pdf.ln(2)
-
-    #         pdf.cell(0, 6, f"Name: {name}", ln=True)
-    #         pdf.cell(0, 6, f"Father Name: {father_name}", ln=True)
-    #         pdf.cell(0, 6, f"Class: {class_id}", ln=True)
-    #         pdf.cell(0, 6, f"Month Paid: {month}", ln=True)
-    #         pdf.cell(0, 6, f"Amount: {amount}", ln=True)
-    #         pdf.cell(0, 6, f"Date: {date}", ln=True)
-
-    #         pdf.ln(6)
-    #         pdf.cell(0, 6, "__________________________", ln=True)
-    #         pdf.cell(0, 6, "Principal Sign", ln=True)
-
-    #         pdf.ln(3)
-    #         pdf.cell(0, 6, "For Contact: 123", ln=True)
-
-    #     # TOP COPY
-    #     draw_copy(8, "Student Copy")
-
-    #     # Divider line
-    #     pdf.line(10, 74, 200, 74)
-
-    #     # BOTTOM COPY
-    #     draw_copy(80, "Office Copy")
-
-    #     filename = f"{folder}/fee_{student_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.pdf"
-    #     pdf.output(filename)
-    # ========================
-    # Generate Salary Invoice PDF
-    # ========================
-                # def generate_salary_invoice(self, teacher_id, amount, date, month):
-                #     conn = connect()
-                #     cursor = conn.cursor()
-                #     cursor.execute("SELECT name FROM teachers WHERE id=?", (teacher_id,))
-                #     name = cursor.fetchone()[0]
-                #     conn.close()
-
-                #     # Create teachers folder
-                #     folder = "invoices/teachers"
-                #     if not os.path.exists(folder):
-                #         os.makedirs(folder)
-
-                #     pdf = FPDF()
-                #     pdf.add_page()
-                #     pdf.set_font("Arial", "B", 16)
-                #     pdf.cell(0, 10, "Salary Invoice", ln=True, align="C")
-                #     pdf.set_font("Arial", "", 12)
-                #     pdf.ln(10)
-                #     pdf.cell(0, 10, f"Teacher ID: {teacher_id}", ln=True)
-                #     pdf.cell(0, 10, f"Teacher Name: {name}", ln=True)
-                #     pdf.cell(0, 10, f"Month: {month}", ln=True)
-                #     pdf.cell(0, 10, f"Amount: {amount}", ln=True)
-                #     pdf.cell(0, 10, f"Date: {date}", ln=True)
-
-                #     filename = f"{folder}/salary_{teacher_id}_{datetime.now().strftime('%Y%m%d%H%M%S')}.pdf"
-                #     pdf.output(filename)
-
     def generate_fee_invoice(self, student_id, amount, date, month):
         conn = connect()
         cursor = conn.cursor()
@@ -350,7 +223,7 @@ class FinanceTab(QWidget):
             # ===== LOGO UNDER NAME =====
             # Put your logo in same project folder and just use filename
             # Adjust width if needed
-            pdf.image("ac.jpg", x=center_x -10  , y=18, w=24)  #- 12
+            pdf.image("pic.jpg", x=center_x -10  , y=18, w=24)  #- 12
 
             # Move cursor below logo manually
             pdf.set_y(40)
@@ -440,8 +313,8 @@ class FinanceTab(QWidget):
             pdf.cell(box_width, 6, "MADARASA ROZA TUL QURAN", ln=True, align="C")
 
             # ===== LOGO UNDER NAME =====
-            # Make sure ac.jpg is in same project folder
-            pdf.image("ac.jpg", x=center_x -10 , y=18, w=24)
+            # Make sure pic.jpg is in same project folder
+            pdf.image("pic.jpg", x=center_x -10 , y=18, w=24)
 
             # Move cursor below logo
             pdf.set_y(40)
