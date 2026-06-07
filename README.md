@@ -197,7 +197,7 @@ This prevents missing image/path issues after converting to EXE.
 PDF Not Generating
 
 Possible Reasons
-- Missing `sms.jpg`
+- Missing `pic.jpg`
 - Wrong image path
 - Method indentation issue
 - Missing FPDF installation
